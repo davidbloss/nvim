@@ -37,6 +37,11 @@ jobs:
           go-version: stable
           cache: false
 
+      # rust-analyzer will not attach unless cargo is on PATH
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
       - name: Install tree-sitter CLI
         run: |
           curl -fsSL "https://github.com/tree-sitter/tree-sitter/releases/download/${TREE_SITTER_VERSION}/tree-sitter-linux-x64.gz" \

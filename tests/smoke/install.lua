@@ -5,6 +5,7 @@ local failed = {}
 if os.getenv("SMOKE_MASON") == "1" then
   local packages = {
     -- language servers
+    "autotools-language-server",
     "css-lsp",
     "gopls",
     "html-lsp",
@@ -13,9 +14,11 @@ if os.getenv("SMOKE_MASON") == "1" then
     "lua-language-server",
     "pyright",
     "ruff",
+    "rust-analyzer",
     "terraform-ls",
     -- formatters / linters used on save and on BufEnter
     "black",
+    "checkmake",
     "delve",
     "gofumpt",
     "goimports",
@@ -27,6 +30,7 @@ if os.getenv("SMOKE_MASON") == "1" then
     "impl",
     "jsonlint",
     "prettier",
+    "prettierd",
     "stylua",
   }
   local registry = require("mason-registry")
@@ -62,10 +66,14 @@ local parsers = {
   "gotmpl",
   "gowork",
   "html",
+  "javascript",
   "json",
   "lua",
   "luadoc",
+  "make",
   "python",
+  "rust",
+  "scss",
   "terraform",
   "vim",
   "vimdoc",
