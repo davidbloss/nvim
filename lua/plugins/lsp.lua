@@ -3,7 +3,6 @@ return {
     "neovim/nvim-lspconfig",
     dependencies = {
       { "mason-org/mason.nvim" },
-      { "mason-org/mason-lspconfig.nvim" },
       {
         "folke/lazydev.nvim",
         ft = "lua", -- only load on lua files
@@ -25,7 +24,31 @@ return {
       lspconfig.clangd = { capabilities = capabilities }
       -- lspconfig.dockerls = { capabilities = capabilities }
       lspconfig.gitlab_ci_ls = { capabilities = capabilities }
-      lspconfig.gopls = { capabilities = capabilities }
+      -- https://go.dev/gopls/settings
+      -- Merges with nvim-lspconfig's lsp/gopls.lua (cmd, filetypes, semanticTokens).
+      vim.lsp.config("gopls", {
+        capabilities = capabilities,
+        settings = {
+          gopls = {
+            gofumpt = true,
+            staticcheck = true,
+            usePlaceholders = true,
+            analyses = {
+              shadow = true,
+            },
+            hints = {
+              assignVariableTypes = true,
+              compositeLiteralFields = true,
+              compositeLiteralTypes = true,
+              constantValues = true,
+              functionTypeParameters = true,
+              ignoredError = true,
+              parameterNames = true,
+              rangeVariableTypes = true,
+            },
+          },
+        },
+      })
       lspconfig.graphql = { capabilities = capabilities }
       -- helm_ls - experimental
       lspconfig.jedi_language_server = { capabilities = capabilities }
@@ -58,8 +81,16 @@ return {
             return
           end
 
-          if client:supports_method("textDocument/formatting") then
-            -- Format the current buffer on save
+          if client:supports_method("textDocument/inlayHint") then
+            vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+          end
+          if client:supports_method("textDocument/codeLens") then
+            vim.lsp.codelens.enable(true, { bufnr = args.buf })
+          end
+
+          -- Go is formatted by conform (goimports, then gofumpt). gopls format
+          -- would run gofmt afterwards and undo gofumpt.
+          if client:supports_method("textDocument/formatting") and vim.bo[args.buf].filetype ~= "go" then
             vim.api.nvim_create_autocmd("BufWritePre", {
               buf = args.buf,
               callback = function()
