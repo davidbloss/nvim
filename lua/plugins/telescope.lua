@@ -36,6 +36,9 @@ return {
       vim.keymap.set("n", "<space>ff", require("telescope.builtin").find_files)
       vim.keymap.set("n", "<space>fh", require("telescope.builtin").help_tags)
       vim.keymap.set("n", "<space>fd", require("telescope.builtin").lsp_document_symbols)
+      vim.keymap.set("n", "<space>fD", function()
+        require("telescope.builtin").diagnostics({ bufnr = 0 })
+      end, { desc = "Buffer diagnostics" })
       vim.keymap.set("n", "<space>fw", require("telescope.builtin").lsp_dynamic_workspace_symbols)
       vim.keymap.set("n", "<space>fb", require("telescope.builtin").current_buffer_fuzzy_find)
 

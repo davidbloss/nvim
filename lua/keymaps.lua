@@ -8,7 +8,8 @@ vim.keymap.set("n", "<leader>h", "<CMD>set hlsearch!<CR>")
 -- Text movements
 vim.keymap.set("n", "Y", "yy")
 vim.keymap.set("n", "Y", "yy")
-vim.keymap.set("n", "-", "ddp")
+-- `-` opens the parent directory in oil.nvim. Move a line down with <leader>-.
+vim.keymap.set("n", "<leader>-", "ddp")
 vim.keymap.set("n", "_", "ddkP")
 
 -- Surround text
@@ -64,6 +65,14 @@ end)
 vim.keymap.set("n", "]d", function()
   vim.diagnostic.jump({ count = 1, on_jump = open_diagnostic_float })
 end)
+vim.keymap.set("n", "<leader>yd", function()
+  local lines = {}
+  for _, d in ipairs(vim.diagnostic.get(0)) do
+    table.insert(lines, string.format("%s:%d:%d: %s", vim.fn.expand("%:."), d.lnum + 1, d.col + 1, d.message))
+  end
+  vim.fn.setreg("+", table.concat(lines, "\n"))
+  vim.notify(("%d diagnostics copied"):format(#lines))
+end, { desc = "Copy buffer diagnostics" })
 
 -- Terminal
 vim.keymap.set("n", "T", function()

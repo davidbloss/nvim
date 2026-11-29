@@ -1,6 +1,10 @@
 local ensure_installed = {
   "c",
   "go",
+  "gomod",
+  "gosum",
+  "gotmpl",
+  "gowork",
   "json",
   "lua",
   "luadoc",
