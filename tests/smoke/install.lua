@@ -16,7 +16,15 @@ if os.getenv("SMOKE_MASON") == "1" then
     "terraform-ls",
     -- formatters / linters used on save and on BufEnter
     "black",
+    "delve",
     "gofumpt",
+    "goimports",
+    "golangci-lint",
+    "gomodifytags",
+    "gotests",
+    "gotestsum",
+    "iferr",
+    "impl",
     "jsonlint",
     "prettier",
     "stylua",
@@ -46,7 +54,22 @@ if os.getenv("SMOKE_MASON") == "1" then
   end
 end
 
-local parsers = { "css", "go", "html", "json", "lua", "luadoc", "python", "terraform", "vim", "vimdoc" }
+local parsers = {
+  "css",
+  "go",
+  "gomod",
+  "gosum",
+  "gotmpl",
+  "gowork",
+  "html",
+  "json",
+  "lua",
+  "luadoc",
+  "python",
+  "terraform",
+  "vim",
+  "vimdoc",
+}
 local ok, err = pcall(function()
   require("nvim-treesitter").install(parsers):wait(600000)
 end)
