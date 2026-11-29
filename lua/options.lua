@@ -1,3 +1,7 @@
+vim.filetype.add({
+  extension = { gotmpl = "gotmpl" },
+})
+
 vim.opt.clipboard = "unnamedplus" -- use system clipboard
 vim.opt.foldcolumn = "1"
 -- vim.opt.foldlevel = 4

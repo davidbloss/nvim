@@ -18,7 +18,7 @@ return {
           buf = { "buf" },
           css = { "prettier" },
           graphql = front_end_opts,
-          go = { "gofumpt" },
+          go = { "goimports", "gofumpt" },
           -- html = front_end_opts,
           javascript = front_end_opts,
           javascriptreact = front_end_opts,
