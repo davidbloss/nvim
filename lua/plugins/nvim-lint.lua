@@ -9,6 +9,7 @@ return {
       javascript = { "eslint_d" },
       javascriptreact = { "eslint_d" },
       json = { "jsonlint" },
+      make = { "checkmake" },
       proto = { "buf" },
       python = { "ruff" },
       sql = { "sqlfluff" },

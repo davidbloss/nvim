@@ -21,3 +21,16 @@ indent_size = 4
 indent_style = tab
 indent_size = 4
 tab_width = 4
+
+[*.{html,css,scss}]
+indent_style = space
+indent_size = 2
+
+[*.rs]
+indent_style = space
+indent_size = 4
+
+[{Makefile,GNUmakefile,*.mk}]
+indent_style = tab
+indent_size = 8
+tab_width = 8
