@@ -10,7 +10,8 @@ return {
       javascriptreact = { "eslint_d" },
       json = { "jsonlint" },
       proto = { "buf" },
-      python = { "ruff" },
+      -- Python lint comes from the Ruff language server. Running ruff here too
+      -- published the same codes a second time.
       sql = { "sqlfluff" },
       svelte = { "eslint_d" },
       typescript = { "eslint_d" },

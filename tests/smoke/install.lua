@@ -11,7 +11,6 @@ if os.getenv("SMOKE_MASON") == "1" then
     "jedi-language-server",
     "json-lsp",
     "lua-language-server",
-    "pyright",
     "ruff",
     "terraform-ls",
     -- formatters / linters used on save and on BufEnter
