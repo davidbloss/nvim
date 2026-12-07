@@ -14,6 +14,13 @@ return {
       "mason-org/mason.nvim",
       "neovim/nvim-lspconfig",
     },
-    config = true,
+    -- automatic_enable turns on every Mason-installed server. Dropping the
+    -- pyright config is not enough: an already installed copy would still
+    -- attach and duplicate jedi (hover) and ruff (diagnostics).
+    opts = {
+      automatic_enable = {
+        exclude = { "pyright" },
+      },
+    },
   },
 }

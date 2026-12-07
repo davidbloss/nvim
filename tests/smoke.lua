@@ -22,7 +22,7 @@ local fixtures = {
   { file = "style.css", servers = { "cssls" } },
   { file = "sample.lua", servers = { "lua_ls" } },
   { file = "main.tf", servers = { "terraformls" } },
-  { file = "sample.py", servers = { "pyright", "ruff", "jedi_language_server" } },
+  { file = "sample.py", servers = { "jedi_language_server", "ruff" } },
 }
 
 local opts = { install = false, sync = true, only = {} }
