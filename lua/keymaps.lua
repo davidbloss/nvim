@@ -8,8 +8,7 @@ vim.keymap.set("n", "<leader>h", "<CMD>set hlsearch!<CR>")
 -- Text movements
 vim.keymap.set("n", "Y", "yy")
 vim.keymap.set("n", "Y", "yy")
--- `-` opens the parent directory in oil.nvim. Move a line down with <leader>-.
-vim.keymap.set("n", "<leader>-", "ddp")
+vim.keymap.set("n", "-", "ddp")
 vim.keymap.set("n", "_", "ddkP")
 
 -- Surround text

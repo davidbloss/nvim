@@ -32,4 +32,16 @@ Known harmless upstream deprecations are allow-listed in
 allow-listed.
 
 CI (`.github/workflows/nvim.yml`) runs the smoke test on Neovim stable and
-nightly, plus stylua and selene.
+nightly, plus stylua and selene. Tool versions come from `mise.toml`. The
+Neovim pin there is stable only; CI does not install it, so nightly still runs.
+
+## Tools
+
+Runtimes and CLIs this config uses outside Mason (Go, Node, Python, Terraform,
+just, Rust, the tree-sitter CLI, stylua, selene, ripgrep, and stable Neovim)
+are pinned in [`mise.toml`](mise.toml). Rust supplies `cargo`, `rustfmt`, and
+`clippy`. With [mise](https://mise.jdx.dev/) installed:
+
+```sh
+mise install
+```

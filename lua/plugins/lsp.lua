@@ -64,8 +64,14 @@ return {
         init_options = { provideFormatter = false },
       }
       -- helm_ls - experimental
-      lspconfig.jedi_language_server = { capabilities = capabilities }
-      lspconfig.pyright = { capabilities = capabilities }
+      -- Hover and navigation. Jedi's diagnostics are syntax errors that ruff
+      -- also publishes, so drop them and leave diagnostics to ruff.
+      lspconfig.jedi_language_server = {
+        capabilities = capabilities,
+        handlers = {
+          ["textDocument/publishDiagnostics"] = function() end,
+        },
+      }
       lspconfig.ruff = { -- not workin
         init_options = {
           settings = {
@@ -104,6 +110,12 @@ return {
           local client = vim.lsp.get_client_by_id(args.data.client_id)
           if not client then
             return
+          end
+
+          -- Ruff advertises hover, so K would merge it with jedi. Ruff's Neovim
+          -- guide turns hover off and leaves it to the other Python server.
+          if client.name == "ruff" then
+            client.server_capabilities.hoverProvider = false
           end
 
           if client:supports_method("textDocument/inlayHint") then

@@ -1,0 +1,45 @@
+# Runtimes and CLIs this config needs outside Mason.
+# Versions rechecked against each release page on 2026-12-06.
+# CI installs these pins and still runs the smoke test on Neovim stable and
+# nightly. That job does not install the Neovim pin below.
+
+[tool_alias]
+# No registry shorthand. aqua's recipe marks the binary executable; the
+# github: backend does not (jdx/mise discussion 8271).
+selene = "aqua:Kampfkarren/selene"
+
+[tools]
+# https://go.dev/dl/ — go1.27.4, current stable, released 2026-11-10.
+# https://go.dev/doc/devel/release
+go = "1.27.4"
+# https://github.com/rust-lang/rust/releases/tag/1.100.1 — stable, released 2026-11-27.
+# https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/
+# rust-analyzer does not attach without cargo. rustfmt formats Rust, and
+# clippy is its check command. Actions runners use rustup's minimal profile,
+# which omits rustfmt and clippy, so name them here.
+rust = { version = "1.100.1", profile = "minimal", components = ["rustfmt", "clippy"] }
+# https://nodejs.org/en/blog/release/v26.14.0 — Active LTS "Lithium" (2026-11-30).
+# https://github.com/nodejs/Release
+node = "26.14.0"
+# Newest CPython whose support is stated by pyright, ruff, black,
+# jedi-language-server, and sqlfluff. 3.15.2 is the current 3.15 release, but
+# pyright (release notes through 1.1.414), jedi-language-server 0.47.0, and
+# sqlfluff 4.6.0 do not state 3.15. ruff and black do.
+# https://www.python.org/downloads/release/python-31410/
+python = "3.14.10"
+# https://github.com/hashicorp/terraform/releases/tag/v1.17.3
+terraform = "1.17.3"
+# https://github.com/casey/just/releases/tag/1.59.0 — conform formatter for just.
+just = "1.59.0"
+# https://github.com/tree-sitter/tree-sitter/releases/tag/v0.27.2
+# nvim-treesitter `main` needs the CLI (>= 0.26.1).
+"tree-sitter" = "0.27.2"
+# https://github.com/JohnnyMorganz/StyLua/releases/tag/v2.6.0
+stylua = "2.6.0"
+# https://github.com/Kampfkarren/selene/releases/tag/0.33.0
+selene = "0.33.0"
+# https://github.com/BurntSushi/ripgrep/releases/tag/16.0.0 — telescope multigrep.
+ripgrep = "16.0.0"
+# https://github.com/neovim/neovim/releases/tag/v0.12.7 — stable (2026-12-01).
+# Nightly is not pinned. CI tests stable and nightly separately.
+neovim = "0.12.7"
