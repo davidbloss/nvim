@@ -12,6 +12,12 @@ selene = "aqua:Kampfkarren/selene"
 # https://go.dev/dl/ — go1.27.4, current stable, released 2026-11-10.
 # https://go.dev/doc/devel/release
 go = "1.27.4"
+# https://github.com/rust-lang/rust/releases/tag/1.100.1 — stable, released 2026-11-27.
+# https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/
+# rust-analyzer does not attach without cargo. rustfmt formats Rust, and
+# clippy is its check command. Actions runners use rustup's minimal profile,
+# which omits rustfmt and clippy, so name them here.
+rust = { version = "1.100.1", profile = "minimal", components = ["rustfmt", "clippy"] }
 # https://nodejs.org/en/blog/release/v26.14.0 — Active LTS "Lithium" (2026-11-30).
 # https://github.com/nodejs/Release
 node = "26.14.0"

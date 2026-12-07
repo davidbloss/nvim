@@ -20,6 +20,9 @@ local fixtures = {
   { file = "main.go", servers = { "gopls" } },
   { file = "index.html", servers = { "html" } },
   { file = "style.css", servers = { "cssls" } },
+  { file = "style.scss", servers = { "cssls" } },
+  { file = "Makefile", servers = { "autotools_ls" } },
+  { file = "main.rs", servers = { "rust_analyzer" } },
   { file = "sample.lua", servers = { "lua_ls" } },
   { file = "main.tf", servers = { "terraformls" } },
   { file = "sample.py", servers = { "jedi_language_server", "ruff" } },
@@ -50,12 +53,32 @@ local function matches(s, patterns)
 end
 
 -- sandbox --------------------------------------------------------------------
+-- mise stores config trust under its state dir. Tool entries with options
+-- (the Rust pin) require that trust, and cargo/rustfmt are mise shims that
+-- re-read mise.toml. The sandbox redirects XDG_STATE_HOME, so keep mise on
+-- the real state dir or those shims fail closed inside every fixture.
+local function mise_state_dir()
+  local explicit = os.getenv("MISE_STATE_DIR")
+  if explicit and explicit ~= "" then
+    return explicit
+  end
+  local state = os.getenv("XDG_STATE_HOME")
+  if state and state ~= "" then
+    return state .. "/mise"
+  end
+  local home_dir = os.getenv("HOME")
+  if home_dir and home_dir ~= "" then
+    return home_dir .. "/.local/state/mise"
+  end
+end
+
 local env = {
   XDG_CONFIG_HOME = home .. "/config",
   XDG_DATA_HOME = home .. "/data",
   XDG_STATE_HOME = home .. "/state",
   XDG_CACHE_HOME = home .. "/cache",
   SMOKE_REPO = repo,
+  MISE_STATE_DIR = mise_state_dir(),
 }
 for _, dir in pairs({ env.XDG_CONFIG_HOME, env.XDG_DATA_HOME, env.XDG_STATE_HOME, env.XDG_CACHE_HOME }) do
   vim.fn.mkdir(dir, "p")

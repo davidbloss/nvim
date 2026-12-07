@@ -19,10 +19,18 @@ return {
       local capabilities = require("blink.cmp").get_lsp_capabilities()
       local lspconfig = vim.lsp.config
       lspconfig.astro = { capabilities = capabilities }
+      -- https://github.com/Freed-Wu/autotools-language-server
+      lspconfig.autotools_ls = { capabilities = capabilities }
       lspconfig.awk_ls = { capabilities = capabilities }
       lspconfig.bashls = { capabilities = capabilities }
       lspconfig.clangd = { capabilities = capabilities }
       -- lspconfig.dockerls = { capabilities = capabilities }
+      -- prettier formats css/scss. provideFormatter would also register the
+      -- server's formatter and run it after conform on save.
+      lspconfig.cssls = {
+        capabilities = capabilities,
+        init_options = { provideFormatter = false },
+      }
       lspconfig.gitlab_ci_ls = { capabilities = capabilities }
       -- https://go.dev/gopls/settings
       -- Merges with nvim-lspconfig's lsp/gopls.lua (cmd, filetypes, semanticTokens).
@@ -50,6 +58,11 @@ return {
         },
       })
       lspconfig.graphql = { capabilities = capabilities }
+      -- prettier formats html. See cssls for why provideFormatter is off.
+      lspconfig.html = {
+        capabilities = capabilities,
+        init_options = { provideFormatter = false },
+      }
       -- helm_ls - experimental
       -- Hover and navigation. Jedi's diagnostics are syntax errors that ruff
       -- also publishes, so drop them and leave diagnostics to ruff.
@@ -66,6 +79,18 @@ return {
           },
         },
       }
+      -- https://rust-analyzer.github.io/book/configuration.html
+      -- Merges with nvim-lspconfig's lsp/rust_analyzer.lua (cmd, root_dir, lens).
+      -- Inlay hints are enabled for every attached client in LspAttach below.
+      vim.lsp.config("rust_analyzer", {
+        capabilities = capabilities,
+        settings = {
+          ["rust-analyzer"] = {
+            check = { command = "clippy" },
+            cargo = { allFeatures = true },
+          },
+        },
+      })
       lspconfig.lua_ls = { capabilities = capabilities }
       lspconfig.terraformls = {
         capabilities = capabilities,
@@ -100,9 +125,17 @@ return {
             vim.lsp.codelens.enable(true, { bufnr = args.buf })
           end
 
-          -- Go is formatted by conform (goimports, then gofumpt). gopls format
-          -- would run gofmt afterwards and undo gofumpt.
-          if client:supports_method("textDocument/formatting") and vim.bo[args.buf].filetype ~= "go" then
+          -- conform formats these. A second LSP format would undo gofumpt,
+          -- prettier, or rustfmt. Make stays unformatted so recipe tabs survive.
+          local skip_lsp_format = {
+            css = true,
+            go = true,
+            html = true,
+            make = true,
+            rust = true,
+            scss = true,
+          }
+          if client:supports_method("textDocument/formatting") and not skip_lsp_format[vim.bo[args.buf].filetype] then
             vim.api.nvim_create_autocmd("BufWritePre", {
               buf = args.buf,
               callback = function()

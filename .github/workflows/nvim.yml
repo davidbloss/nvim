@@ -30,11 +30,13 @@ jobs:
           neovim: true
           version: ${{ matrix.nvim }}
 
-      # go, node, python, terraform, just, tree-sitter, stylua, selene, ripgrep.
+      # go, node, python, terraform, just, rust, tree-sitter, stylua, selene, ripgrep.
       # Neovim is omitted so the matrix binary above stays on PATH.
+      # rust-analyzer will not attach unless cargo is on PATH. rustfmt formats
+      # Rust, and clippy is rust-analyzer's check command.
       - uses: jdx/mise-action@v5.5.0
         with:
-          install_args: go node python terraform just tree-sitter stylua selene ripgrep
+          install_args: go node python terraform just rust tree-sitter stylua selene ripgrep
 
       - name: Versions
         id: versions
@@ -45,6 +47,9 @@ jobs:
           python3 --version
           terraform version
           just --version
+          rustc --version
+          rustfmt --version
+          cargo clippy --version
           tree-sitter --version
           stylua --version
           selene --version

@@ -4,9 +4,10 @@ My Neovim config (lazy.nvim, Mason, nvim-treesitter `main`, blink.cmp, conform, 
 
 ## Testing
 
-A headless smoke test opens a fixture for each of JSON, Go, HTML, CSS, Lua,
-Terraform and Python, waits for treesitter and the language servers, and
-fails on any deprecation warning, error or server that doesn't attach.
+A headless smoke test opens a fixture for each of JSON, Go, HTML, CSS, SCSS,
+Make, Rust, Lua, Terraform and Python, waits for treesitter and the language
+servers, and fails on any deprecation warning, error or server that doesn't
+attach.
 Everything runs in an isolated sandbox under `.tests/`, so your real
 `~/.local/share/nvim` is never touched.
 
@@ -22,6 +23,8 @@ make clean                # delete the .tests/ sandbox
 Requirements: `git`, `make`, a C compiler and the
 [tree-sitter CLI](https://github.com/tree-sitter/tree-sitter/releases) ≥ 0.26.1
 on `PATH`. `go` is needed for `make test-install` (Mason builds gopls).
+`cargo` and `rustfmt` are needed for the Rust fixture: rust-analyzer will not
+attach without `cargo`.
 Servers that aren't installed are reported as `skip`, not failures.
 
 Known harmless upstream deprecations are allow-listed in
@@ -35,9 +38,9 @@ Neovim pin there is stable only; CI does not install it, so nightly still runs.
 ## Tools
 
 Runtimes and CLIs this config uses outside Mason (Go, Node, Python, Terraform,
-just, the tree-sitter CLI, stylua, selene, ripgrep, and stable Neovim) are
-pinned in [`mise.toml`](mise.toml). With [mise](https://mise.jdx.dev/)
-installed:
+just, Rust, the tree-sitter CLI, stylua, selene, ripgrep, and stable Neovim)
+are pinned in [`mise.toml`](mise.toml). Rust supplies `cargo`, `rustfmt`, and
+`clippy`. With [mise](https://mise.jdx.dev/) installed:
 
 ```sh
 mise install

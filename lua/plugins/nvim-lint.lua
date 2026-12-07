@@ -9,6 +9,7 @@ return {
       javascript = { "eslint_d" },
       javascriptreact = { "eslint_d" },
       json = { "jsonlint" },
+      make = { "checkmake" },
       proto = { "buf" },
       -- Python lint comes from the Ruff language server. Running ruff here too
       -- published the same codes a second time.
