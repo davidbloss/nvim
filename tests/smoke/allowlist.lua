@@ -18,6 +18,10 @@ return {
     "clipboard: No provider", -- headless box without xclip/wl-copy
     "^%[nvim%-treesitter", -- parser install progress
     "Some capabilities may be reduced when editing a single file", -- terraform-ls: fixture is not in a root module
+    -- Nvim 0.14 also copies vim.deprecate() into :messages. The structured
+    -- record above still fails when the caller is this config.
+    '^vim%.F%.[%w_]+ is deprecated%. Run ":checkhealth vim%.deprecated"',
+    '^vim%.uri_[%w_]+ is deprecated%. Run ":checkhealth vim%.deprecated"',
   },
 
   -- lines that are reported as SKIP notes instead of failures
