@@ -61,8 +61,11 @@ jobs:
         with:
           path: .tests/data
           key: smoke-${{ runner.os }}-${{ matrix.nvim }}-${{ steps.versions.outputs.nvim }}-${{ hashFiles('lazy-lock.json', 'tests/smoke/install.lua', 'mise.toml') }}
+          # Do not restore a cache from another Neovim version. Mason Python
+          # venvs store an absolute interpreter path, so a 0.12.7 cache breaks
+          # autotools_ls after the stable pin moves.
           restore-keys: |
-            smoke-${{ runner.os }}-${{ matrix.nvim }}-
+            smoke-${{ runner.os }}-${{ matrix.nvim }}-${{ steps.versions.outputs.nvim }}-
 
       - name: Smoke test
         run: make test-install
