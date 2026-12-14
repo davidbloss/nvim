@@ -60,12 +60,17 @@ jobs:
         uses: actions/cache@v6
         with:
           path: .tests/data
-          key: smoke-${{ runner.os }}-${{ matrix.nvim }}-${{ steps.versions.outputs.nvim }}-${{ hashFiles('lazy-lock.json', 'tests/smoke/install.lua', 'mise.toml') }}
-          # Do not restore a cache from another Neovim version. Mason Python
-          # venvs store an absolute interpreter path, so a 0.12.7 cache breaks
-          # autotools_ls after the stable pin moves.
+          # Mason pypi venvs hardcode the absolute interpreter they were
+          # created with, and tests/smoke/install.lua will not recreate a
+          # package that still has a receipt. hashFiles('mise.toml') is its
+          # own key segment so a pin change cannot restore those venvs.
+          # pull_request caches are not visible to a push on main, and a
+          # same-Neovim-version main cache from before the pin (Python
+          # 3.14.10) is what left autotools_ls unable to start. The literal
+          # "mise-" segment also misses every cache saved before this key.
+          key: smoke-${{ runner.os }}-${{ matrix.nvim }}-${{ steps.versions.outputs.nvim }}-mise-${{ hashFiles('mise.toml') }}-${{ hashFiles('lazy-lock.json', 'tests/smoke/install.lua') }}
           restore-keys: |
-            smoke-${{ runner.os }}-${{ matrix.nvim }}-${{ steps.versions.outputs.nvim }}-
+            smoke-${{ runner.os }}-${{ matrix.nvim }}-${{ steps.versions.outputs.nvim }}-mise-${{ hashFiles('mise.toml') }}-
 
       - name: Smoke test
         run: make test-install
