@@ -1,5 +1,5 @@
 # Runtimes and CLIs this config needs outside Mason.
-# Versions rechecked against each release page on 2026-12-14.
+# Versions rechecked against each release page on 2026-12-26.
 # CI installs these pins and still runs the smoke test on Neovim stable and
 # nightly. That job does not install the Neovim pin below.
 
@@ -12,15 +12,15 @@ selene = "aqua:Kampfkarren/selene"
 # https://go.dev/dl/ — go1.27.5, current stable, released 2026-12-08.
 # https://go.dev/doc/devel/release
 go = "1.27.5"
-# https://github.com/rust-lang/rust/releases/tag/1.100.1 — stable, released 2026-11-27.
-# https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/
+# https://github.com/rust-lang/rust/releases/tag/1.101.0 — stable, released 2026-12-24.
+# https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/
 # rust-analyzer does not attach without cargo. rustfmt formats Rust, and
 # clippy is its check command. Actions runners use rustup's minimal profile,
 # which omits rustfmt and clippy, so name them here.
-rust = { version = "1.100.1", profile = "minimal", components = ["rustfmt", "clippy"] }
-# https://github.com/nodejs/node/releases/tag/v26.15.0 — Active LTS "Lithium" (2026-12-09).
+rust = { version = "1.101.0", profile = "minimal", components = ["rustfmt", "clippy"] }
+# https://github.com/nodejs/node/releases/tag/v26.15.1 — Active LTS "Lithium" (2026-12-17).
 # https://github.com/nodejs/Release
-node = "26.15.0"
+node = "26.15.1"
 # Newest CPython whose support is stated by pyright, ruff, black,
 # jedi-language-server, and sqlfluff. 3.15.3 is the current 3.15 release, but
 # pyright (release notes through 1.1.414), jedi-language-server 0.47.0, and
@@ -29,8 +29,8 @@ node = "26.15.0"
 python = "3.14.11"
 # https://github.com/hashicorp/terraform/releases/tag/v1.17.3
 terraform = "1.17.3"
-# https://github.com/casey/just/releases/tag/1.59.0 — conform formatter for just.
-just = "1.59.0"
+# https://github.com/casey/just/releases/tag/1.60.0 — conform formatter for just.
+just = "1.60.0"
 # https://github.com/tree-sitter/tree-sitter/releases/tag/v0.27.3
 # nvim-treesitter `main` needs the CLI (>= 0.26.1).
 "tree-sitter" = "0.27.3"
