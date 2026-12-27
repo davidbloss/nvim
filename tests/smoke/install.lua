@@ -78,7 +78,12 @@ local parsers = {
   "vimdoc",
 }
 local ok, err = pcall(function()
-  require("nvim-treesitter").install(parsers):wait(600000)
+  local ts = require("nvim-treesitter")
+  ts.install(parsers):wait(600000)
+  -- install() skips parsers that are already on disk. CI restore-keys can
+  -- bring back parsers from another nvim-treesitter revision, and those
+  -- parsers then disagree with the queries from the lockfile commit.
+  ts.update(parsers):wait(600000)
 end)
 if not ok then
   table.insert(failed, "treesitter: " .. tostring(err))
