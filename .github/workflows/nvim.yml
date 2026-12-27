@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v7
 
       # Matrix Neovim, not the stable pin in mise.toml. Nightly stays covered.
-      - uses: rhysd/action-setup-vim@v1.6.1
+      - uses: rhysd/action-setup-vim@v1.6.2
         with:
           neovim: true
           version: ${{ matrix.nvim }}
@@ -34,7 +34,7 @@ jobs:
       # Neovim is omitted so the matrix binary above stays on PATH.
       # rust-analyzer will not attach unless cargo is on PATH. rustfmt formats
       # Rust, and clippy is rust-analyzer's check command.
-      - uses: jdx/mise-action@v5.5.0
+      - uses: jdx/mise-action@v5.7.1
         with:
           install_args: go node python terraform just rust tree-sitter stylua selene ripgrep
 
@@ -81,7 +81,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: jdx/mise-action@v5.5.0
+      - uses: jdx/mise-action@v5.7.1
         with:
           install_args: stylua selene
 
